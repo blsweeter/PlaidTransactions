@@ -1,8 +1,9 @@
 services:
   backend:
     build: ./backend
-    ports:
-      - "5000:5000"
+    # No published port: only the frontend container reaches Flask, over the
+    # compose network. To call it from the host for debugging, add
+    #   ports: ["127.0.0.1:5000:5000"]
     env_file:
       - ./backend/.env
     volumes:
@@ -14,6 +15,11 @@ services:
     build: ./frontend
     ports:
       - "3000:3000"
+    environment:
+      BACKEND_URL: http://backend:5000
+      # Hostnames you browse to besides localhost/IPs (Tailscale name, Caddy domain).
+      # Set ALLOWED_HOSTS in production/.env or your shell, comma-separated.
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
     dns:
       - 8.8.8.8
       - 1.1.1.1

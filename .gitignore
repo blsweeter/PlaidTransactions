@@ -2,3 +2,7 @@
 .env
 access_token.txt
 node_modules/
+
+# Generated transaction exports (real financial data)
+production/data/
+*.xlsx

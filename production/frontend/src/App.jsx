@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { usePlaidLink } from "react-plaid-link";
 
-const BACKEND = "http://localhost:5000";
+// Relative: requests go to whatever host served the page; Vite proxies /api to Flask.
+const BACKEND = "";
 
 export default function App() {
   const [linkToken, setLinkToken] = useState(null);
